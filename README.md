@@ -143,8 +143,8 @@ Then repeat setup step 3. Files in this repository are safe because they are sto
 | # | Topic | Status |
 |---|---|---|
 | 1 | What PowerShell is, and where it is used | Done |
-| 2 | Cmdlets and the help system | Next |
-| 3 | Objects and the pipeline | |
+| 2 | Cmdlets and the help system | Done |
+| 3 | Objects and the pipeline | Next |
 | 4 | Filtering, sorting, selecting | |
 | 5 | Variables, types, strings | |
 | 6 | Arrays and hashtables | |
@@ -174,3 +174,24 @@ Then repeat setup step 3. Files in this repository are safe because they are sto
 The brackets run `Get-Date` first. Then `.Year` reads one property from the object it returns.
 
 **Tip:** type `(Get-Date).` and press Tab to see suggested properties and methods.
+
+### 2. Cmdlets and the help system
+
+- A **cmdlet** is a small built-in command named **Verb-Noun**, such as `Get-Process`.
+- A **parameter** is an input to a cmdlet. It starts with `-`, such as `-Path`.
+- To find a command: guess the noun, list its commands, pick the verb, then read the help.
+
+| I want to... | Command |
+|---|---|
+| Find commands for a noun | `Get-Command -Noun Item` |
+| Download the full help (once per container) | `Update-Help -UICulture en-US` |
+| Read the help | `Get-Help New-Item` |
+| See examples only | `Get-Help New-Item -Examples` |
+| See the properties of a result | `Get-Date \| Get-Member -MemberType Property` |
+| Create a folder | `New-Item -Path topic-02 -ItemType Directory` |
+| Create a file | `New-Item -Path topic-02/notes.txt -ItemType File` |
+| Preview a delete | `Remove-Item -Path topic-02/notes.txt -WhatIf` |
+| Delete for real | `Remove-Item -Path topic-02/notes.txt` |
+| List a folder | `Get-ChildItem -Path topic-02` |
+
+**Warning:** `Remove-Item` deletes immediately and has no Trash. Run it with `-WhatIf` first.
